@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Source Sans 3', sans-serif;
+  --font-display: 'Merriweather', serif;
+  --color-navy: #003060;
+  --color-ocean: #006b93;
+  --color-sky: #0080b0;
+  --color-teal: #206060;
+  --color-mint: #a8e4cb;
+  --color-teal-soft: #eaf3ee;
+  --color-paper: #fafbf9;
+  --color-mist: #f0f4f6;
+  --color-line: #dce4e8;
+  --color-muted: #4d6273;
+  --color-success: #186047;
+  --color-success-soft: #ecf7ef;
+  --color-danger: #a72f35;
+  --color-danger-soft: #fff0f0;
+  --color-warning: #875013;
+  --color-warning-soft: #fff5e7;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-card: 1.25rem;
+  --text-title: clamp(1.5rem, 3vw, 1.875rem);
+  --container-content: 68.75rem;
+  --spacing-product: 19rem;
+  --spacing-main: 60vh;
+  --spacing-dialog: calc(100vw - 2rem);
+  --spacing-image: 65vh;
+  --shadow-nav: 0 -4px 24px rgb(0 48 96 / 5%);
+  --background-image-hero: linear-gradient(140deg, #f1f6f4, #e1edf0);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    min-width: 320px;
+  }
+  button, a, summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled), summary {
+    cursor: pointer;
+  }
+  input, select {
+    min-height: 48px;
+    min-width: 0;
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: white;
+    padding: 8px 16px;
+    color: var(--color-navy);
+    font-size: var(--text-base);
+    font-weight: 400;
+  }
+  input::placeholder {
+    color: var(--color-muted);
+  }
+  input[type='number'] {
+    appearance: textfield;
+  }
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

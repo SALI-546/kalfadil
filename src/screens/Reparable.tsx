@@ -1,0 +1,71 @@
+import { Button } from '../components/Button'
+import { Icon } from '../components/Icon'
+import { Message } from '../components/Message'
+import { Picture } from '../components/Picture'
+import { SectionHead } from '../components/SectionHead'
+import { PUISSANCE } from '../data/demo'
+import { titles, type Go } from '../pages'
+
+const parts = [
+  { image: 'boitier.png', title: 'Un boîtier que l’on garde', desc: `Modèle ${PUISSANCE}. Hauteur : 11 cm. Largeur : 6,5 cm, bague incluse. Ouverture supérieure : 2,5 cm.` },
+  { image: 'carte-led.png', title: 'Une carte LED remplaçable', desc: `La carte de ${PUISSANCE} est remplacée. Le boîtier continue sa vie. Moins de pièces à jeter.` },
+]
+
+const boxes = [
+  { file: 'boite-verte.png', title: 'La boîte verte' },
+  { file: 'boite-noire.png', title: 'La boîte noire' },
+  { file: 'emballage.png', title: 'L’emballage à plat' },
+]
+
+export function Reparable({ go, openImage }: { go: Go; openImage: (title: string, image: string) => void }) {
+  return (
+    <>
+      <SectionHead eyebrow="Garder l’essentiel" title={titles.reparable}>
+        Quand la carte grille, on la remplace et on garde le boîtier.
+      </SectionHead>
+      <div className="grid gap-6 md:grid-cols-2">
+        {parts.map((x) => (
+          <article key={x.image} className="rounded-2xl border border-line bg-white p-6">
+            <button
+              onClick={() => openImage(x.title, x.image)}
+              className="mb-4 flex min-h-product w-full items-center justify-center rounded-xl bg-mist p-4"
+              aria-label={`Agrandir : ${x.title}`}
+            >
+              <Picture file={x.image} alt={x.title} className="h-72 w-full" />
+            </button>
+            <h2 className="font-display text-card font-bold">{x.title}</h2>
+            <p className="mt-2 text-muted">{x.desc}</p>
+          </article>
+        ))}
+      </div>
+      <div className="my-6">
+        <Message tone="warning">
+          Pour votre sécurité, confiez la réparation à un professionnel. Toute intervention se fait courant coupé.
+        </Message>
+      </div>
+      <h2 className="mb-4 font-display text-card font-bold">Les emballages Kalfadil</h2>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {boxes.map((x) => (
+          <button
+            key={x.file}
+            onClick={() => openImage(x.title, x.file)}
+            aria-label={`Agrandir : ${x.title}`}
+            className="rounded-2xl border border-line bg-white p-6 text-left hover:border-teal md:last:col-span-2 lg:last:col-span-1"
+          >
+            <Picture file={x.file} alt={x.title} className="mb-4 h-48 w-full" />
+            <span className="flex items-center justify-between font-bold">
+              {x.title}
+              <Icon name="plus" />
+            </span>
+          </button>
+        ))}
+      </div>
+      <p className="mt-4 text-sm text-muted">
+        Anciens visuels d’emballage. Les caractéristiques du prototype sont indiquées sur cette page.
+      </p>
+      <div className="mt-8">
+        <Button onClick={() => go('boutiques')}>Trouver une boutique<Icon name="arrow" /></Button>
+      </div>
+    </>
+  )
+}
