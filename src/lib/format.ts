@@ -3,7 +3,7 @@ import { GARANTIE_MOIS, type Sale } from '../data/demo'
 const iso = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
-export const money = (n: number) => `${n.toLocaleString('fr-FR')} FCFA`
+export const money = (n: number) => `${n.toLocaleString('fr-FR')}\u00a0FCFA`
 export const today = () => iso(new Date())
 
 export function dateOffset(months: number) {

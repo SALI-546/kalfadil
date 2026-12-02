@@ -14,9 +14,9 @@ const content = {
 export function PreviewState({ preview, screen, back }: { preview: Exclude<Preview, 'normal'>; screen: string; back: () => void }) {
   const c = content[preview]
   return (
-    <div className="rounded-2xl border border-line bg-white px-6 py-16 text-center" aria-live="polite">
+    <div className="rounded-3xl border border-line bg-white px-6 py-16 text-center" aria-live="polite">
       <Icon name={c.icon} className={`mx-auto mb-4 h-10 w-10 ${preview === 'chargement' ? 'motion-safe:animate-pulse' : ''}`} />
-      <h1 className="mb-4 font-display text-title font-bold">{c.title}</h1>
+      <h1 className="mb-4 text-title font-extrabold leading-[1.05] text-navy">{c.title}</h1>
       <p className="mb-6 text-muted">État simulé de l’écran « {screen} ». Vos données ne changent pas.</p>
       <Button onClick={back}>{c.action}</Button>
     </div>
@@ -25,7 +25,7 @@ export function PreviewState({ preview, screen, back }: { preview: Exclude<Previ
 
 export function DemoStates({ preview, setPreview }: { preview: Preview; setPreview: (p: Preview) => void }) {
   return (
-    <details className="mt-12 rounded-xl border border-dashed border-line px-4 py-2 text-sm text-muted">
+    <details className="rounded-2xl border border-dashed border-line px-4 py-2 text-sm text-muted">
       <summary className="flex min-h-11 cursor-pointer items-center font-semibold">États de démonstration</summary>
       <div className="flex flex-wrap gap-2 pb-4">
         {previews.map((x) => (
@@ -33,7 +33,7 @@ export function DemoStates({ preview, setPreview }: { preview: Preview; setPrevi
             key={x}
             aria-pressed={preview === x}
             onClick={() => setPreview(x)}
-            className={`min-h-11 rounded-lg border px-4 capitalize ${preview === x ? 'border-navy bg-navy text-white' : 'border-line bg-white'}`}
+            className={`min-h-11 rounded-full border px-4 capitalize ${preview === x ? 'border-navy bg-navy text-white' : 'border-line bg-white'}`}
           >
             {x}
           </button>

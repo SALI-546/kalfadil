@@ -29,7 +29,7 @@ export function Garantie({ sales, go }: { sales: Sale[]; go: Go }) {
   }
 
   const verdict = active
-    ? { tone: 'success' as const, title: 'Votre ampoule est sous garantie', text: `Garantie jusqu’au ${formatDate(result.end)}. Un souci ? Rendez-vous en boutique pour un échange immédiat.` }
+    ? { tone: 'success' as const, title: 'Votre ampoule est sous garantie', text: `Garantie jusqu’au ${formatDate(result.end)}. Un souci ? Rendez-vous en boutique pour un échange immédiat.` }
     : result
       ? result.exchanged
         ? { tone: 'warning' as const, title: 'Cette ampoule a déjà été échangée', text: 'Elle a été remplacée sous garantie. Vérifiez le numéro de série de la nouvelle ampoule.' }
@@ -43,7 +43,7 @@ export function Garantie({ sales, go }: { sales: Sale[]; go: Go }) {
         Une ampoule Kalfadil est garantie 6 mois. Gardez son numéro de série.
       </SectionHead>
       <div className="grid items-start gap-6 lg:grid-cols-3">
-        <section className="rounded-2xl border border-line bg-white p-6 lg:col-span-2">
+        <section className="rounded-3xl bg-white p-6 md:p-8 lg:col-span-2">
           <form
             onSubmit={(e) => {
               e.preventDefault()
@@ -67,7 +67,7 @@ export function Garantie({ sales, go }: { sales: Sale[]; go: Go }) {
             <p className="mb-2 text-sm text-muted">Essayez un exemple de démonstration :</p>
             <div className="flex flex-wrap gap-2">
               {EXEMPLES_GARANTIE.map((x) => (
-                <button key={x.id} onClick={() => search(x.id)} className="min-h-11 rounded-lg bg-mist px-4 text-sm font-semibold hover:bg-line">
+                <button key={x.id} onClick={() => search(x.id)} className="min-h-11 rounded-full bg-paper px-4 text-sm font-semibold hover:bg-sand">
                   {x.id} · {x.label}
                 </button>
               ))}
@@ -82,17 +82,17 @@ export function Garantie({ sales, go }: { sales: Sale[]; go: Go }) {
               <div className="mt-4">
                 <Button secondary onClick={() => go(toShops ? 'boutiques' : 'reprise')}>
                   {toShops ? 'Trouver une boutique' : 'Découvrir la reprise'}
-                  <Icon name="arrow" />
+                  <Icon name="arrow" className="h-5 w-5" />
                 </Button>
               </div>
             </div>
           )}
         </section>
-        <aside className="rounded-2xl bg-teal-soft p-6">
+        <aside className="rounded-3xl bg-teal-soft p-6 md:p-8">
           <Icon name="shield" className="mb-4 h-8 w-8 text-teal" />
-          <h2 className="font-display text-card font-bold">6 mois, sans détour.</h2>
+          <h2 className="text-card font-extrabold text-navy">6 mois, sans détour.</h2>
           <p className="mt-4 text-muted">
-            Votre ampoule ne fonctionne plus pendant sa garantie ? Nous l’échangeons immédiatement en boutique.
+            Votre ampoule ne fonctionne plus pendant sa garantie ? Nous l’échangeons immédiatement en boutique.
           </p>
           <p className="mt-4 text-sm text-muted">Tous les numéros présentés ici sont fictifs.</p>
         </aside>

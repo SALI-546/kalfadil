@@ -96,14 +96,14 @@ export function Revendeur({ sales, setSales, collected, addCollected, history, a
       </SectionHead>
       <div className="mb-6 grid gap-4 md:grid-cols-3">
         {stats.map((x) => (
-          <div key={x.label} className="rounded-2xl border border-line bg-white p-6">
+          <div key={x.label} className="rounded-3xl bg-white p-6 md:p-8">
             <p className="text-sm text-muted">{x.label}</p>
-            <strong className="mt-2 block font-display text-title">{x.value.toLocaleString('fr-FR')}</strong>
+            <strong className="mt-2 block font-display text-title font-extrabold leading-[1.05]">{x.value.toLocaleString('fr-FR')}</strong>
           </div>
         ))}
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-3">
-        <section className="rounded-2xl border border-line bg-white p-6 lg:col-span-2">
+        <section className="rounded-3xl bg-white p-6 md:p-8 lg:col-span-2">
           <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Type d’opération">
             {tabs.map((t) => (
               <button
@@ -115,13 +115,13 @@ export function Revendeur({ sales, setSales, collected, addCollected, history, a
                   setId('')
                   setNewId('')
                 }}
-                className={`min-h-12 rounded-lg px-6 font-bold ${tab === t ? 'bg-navy text-white' : 'bg-mist'}`}
+                className={`min-h-12 rounded-full px-6 font-bold ${tab === t ? 'bg-navy text-white' : 'bg-paper hover:bg-sand'}`}
               >
                 {t}
               </button>
             ))}
           </div>
-          <h2 className="mb-4 font-display text-card font-bold">{headings[tab]}</h2>
+          <h2 className="mb-4 text-card font-extrabold text-navy">{headings[tab]}</h2>
           <form onSubmit={submit} className="grid gap-4">
             {tab === 'Reprises' ? (
               <Field label="Nombre d’ampoules reprises">
@@ -154,8 +154,8 @@ export function Revendeur({ sales, setSales, collected, addCollected, history, a
             <Button type="submit"><Icon name="check" />Enregistrer {submitLabels[tab]}</Button>
           </form>
         </section>
-        <aside className="rounded-2xl border border-line bg-white p-6">
-          <h2 className="mb-4 font-display text-card font-bold">Cette session</h2>
+        <aside className="rounded-3xl bg-white p-6 md:p-8">
+          <h2 className="mb-4 text-card font-extrabold text-navy">Cette session</h2>
           {history.length ? (
             <ul className="grid gap-2">
               {history.map((s, i) => (

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BottomNav } from './components/BottomNav'
+import { Container } from './components/Container'
 import { DemoStates, PreviewState, type Preview } from './components/DemoStates'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
@@ -62,21 +63,24 @@ export default function App() {
 
   const askReset = () =>
     setModal({
-      title: 'Réinitialiser la démonstration ?',
+      title: 'Réinitialiser la démonstration ?',
       body: 'Les ventes, échanges et reprises de cette session seront effacés.',
       onConfirm: resetDemo,
       confirmLabel: 'Réinitialiser les données',
     })
 
   return (
-    <div className="min-h-screen bg-paper text-navy">
+    <div className="min-h-screen bg-paper text-ink">
       <Header page={page} go={go} />
-      <main ref={main} tabIndex={-1} className="mx-auto min-h-main max-w-content px-4 pb-12 pt-8 outline-none md:px-8 md:pt-12">
+      <main ref={main} tabIndex={-1} className="min-h-main outline-none">
         {preview !== 'normal' ? (
-          <PreviewState preview={preview} screen={titles[page]} back={() => setPreview('normal')} />
+          <Container className="py-12">
+            <PreviewState preview={preview} screen={titles[page]} back={() => setPreview('normal')} />
+          </Container>
+        ) : page === 'accueil' ? (
+          <Accueil go={go} collected={collected} />
         ) : (
-          <>
-            {page === 'accueil' && <Accueil go={go} collected={collected} />}
+          <Container className="pb-16 pt-12 md:pt-16">
             {page === 'garantie' && <Garantie sales={sales} go={go} />}
             {page === 'reprise' && <Reprise go={go} collected={collected} />}
             {page === 'reparable' && <Reparable go={go} openImage={(title, image) => setModal({ title, image })} />}
@@ -93,9 +97,11 @@ export default function App() {
                 reset={askReset}
               />
             )}
-          </>
+          </Container>
         )}
-        <DemoStates preview={preview} setPreview={setPreview} />
+        <Container className="pb-12">
+          <DemoStates preview={preview} setPreview={setPreview} />
+        </Container>
       </main>
       <Footer />
       <BottomNav page={page} />

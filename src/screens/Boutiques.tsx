@@ -35,27 +35,27 @@ export function Boutiques({ onCall }: { onCall: (text: string) => void }) {
         </p>
       </div>
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-line bg-white p-8 text-center">
+        <div className="rounded-3xl bg-white p-8 text-center">
           <p className="mb-4 text-muted">Aucun point ne correspond à ce filtre.</p>
           <Button secondary onClick={() => setFilter('Tous')}>Voir tous les points</Button>
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((s) => (
-            <article key={s.name} className="flex flex-col rounded-2xl border border-line bg-white p-6">
+            <article key={s.name} className="flex flex-col rounded-3xl bg-white p-6 md:p-8">
               <div className="mb-4 flex items-center justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-soft text-teal">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-soft text-teal">
                   <Icon name="pin" />
                 </span>
-                <span className="rounded-full bg-mist px-4 py-1 text-sm">Démonstration</span>
+                <span className="rounded-full bg-light-soft px-4 py-1 text-xs font-bold uppercase tracking-wider text-warning">Démonstration</span>
               </div>
-              <h2 className="font-display text-card font-bold">{s.name}</h2>
+              <h2 className="text-card font-extrabold text-navy">{s.name}</h2>
               <p className="mb-4 mt-2 font-semibold text-teal">{s.area} · Parakou</p>
               <p className="text-muted">{s.hours}</p>
               <p className="mt-2 break-words text-muted">{s.phone}</p>
               <div className="mb-6 mt-4 flex flex-wrap gap-2">
-                {s.sale && <span className="rounded bg-mist px-2 py-1 text-sm">Vente et échange</span>}
-                {s.take && <span className="rounded bg-teal-soft px-2 py-1 text-sm text-teal">Reprise</span>}
+                {s.sale && <span className="rounded-full bg-paper px-4 py-1 text-sm">Vente et échange</span>}
+                {s.take && <span className="rounded-full bg-teal-soft px-4 py-1 text-sm text-teal">Reprise</span>}
               </div>
               <Button
                 secondary

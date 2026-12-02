@@ -22,13 +22,13 @@ export function Modal({ modal, close }: { modal: ModalContent | null; close: () 
         if (e.target === e.currentTarget) close()
       }}
       aria-labelledby="dialog-title"
-      className="m-auto max-h-dialog w-dialog max-w-xl overflow-auto rounded-2xl bg-white p-6 text-navy shadow-xl backdrop:bg-navy/50"
+      className="m-auto max-h-dialog w-dialog max-w-xl overflow-auto rounded-3xl bg-white p-6 text-ink shadow-xl backdrop:bg-night/60 md:p-8"
     >
       <div className="mb-4 flex items-start justify-between gap-4">
-        <h2 id="dialog-title" className="font-display text-card font-bold">
+        <h2 id="dialog-title" className="text-card font-extrabold text-navy">
           {modal?.title}
         </h2>
-        <button autoFocus aria-label="Fermer" onClick={close} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mist">
+        <button autoFocus aria-label="Fermer" onClick={close} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-paper hover:bg-sand">
           <Icon name="close" />
         </button>
       </div>

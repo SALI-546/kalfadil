@@ -43,13 +43,13 @@ export function Commander() {
         <SectionHead eyebrow="Une lumière pour chez vous" title="Votre demande est confirmée">
           Ceci est une simulation. Aucune commande n’a été envoyée.
         </SectionHead>
-        <div className="mx-auto max-w-2xl rounded-2xl border border-line bg-white p-6 md:p-8">
+        <div className="mx-auto max-w-2xl rounded-3xl bg-white p-6 md:p-8 md:p-8">
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-teal-soft text-teal">
             <Icon name="check" />
           </div>
-          <h2 className="font-display text-card font-bold">Merci, {name.trim()}.</h2>
+          <h2 className="text-card font-extrabold text-navy">Merci, {name.trim()}.</h2>
           <p className="my-4 text-muted">Dans une vraie commande, le revendeur vous rappellerait pour convenir de la livraison.</p>
-          <div className="my-6 grid gap-2 rounded-xl bg-mist p-4">
+          <div className="my-6 grid gap-2 rounded-2xl bg-paper p-4">
             <p className="text-sm">Référence : {reference}</p>
             <p>{qty} × Kalfadil {PUISSANCE} · {base}</p>
             <p>Reprises prévues : {returns} · Remise : {money(discount)}</p>
@@ -71,8 +71,8 @@ export function Commander() {
       </SectionHead>
       <form onSubmit={submit} className="grid items-start gap-6 lg:grid-cols-3">
         <div className="grid gap-6 lg:col-span-2">
-          <section className="rounded-2xl border border-line bg-white p-6">
-            <h2 className="mb-2 font-display text-card font-bold">1. Votre ampoule</h2>
+          <section className="rounded-3xl bg-white p-6 md:p-8">
+            <h2 className="mb-2 text-card font-extrabold text-navy">1. Votre ampoule</h2>
             <p className="mb-6 text-muted">Ampoule LED Kalfadil de {PUISSANCE} · {money(PRIX_AMPOULE)} l’ampoule.</p>
             <fieldset>
               <legend className="mb-2 font-semibold">Votre culot</legend>
@@ -83,7 +83,7 @@ export function Commander() {
                     key={b}
                     onClick={() => setBase(b)}
                     aria-pressed={base === b}
-                    className={`relative rounded-xl border-2 p-4 ${base === b ? 'border-navy bg-mist' : 'border-line'}`}
+                    className={`relative rounded-2xl border-2 bg-white p-4 ${base === b ? 'border-navy' : 'border-line'}`}
                   >
                     {base === b && (
                       <span className="absolute right-2 top-2 rounded-full bg-navy p-1 text-white">
@@ -91,7 +91,7 @@ export function Commander() {
                       </span>
                     )}
                     <Picture cover={b === 'B22'} file={`${b.toLowerCase()}.png`} alt={`Ampoule ${PUISSANCE} avec culot ${b}`} className="mb-2 h-40 w-full" />
-                    <strong className="block text-card">{b}</strong>
+                    <strong className="block font-display text-card font-extrabold text-navy">{b}</strong>
                     <span className="text-sm text-muted">{culotLabel[b]}</span>
                   </button>
                 ))}
@@ -99,7 +99,7 @@ export function Commander() {
             </fieldset>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
               <label htmlFor="quantity" className="font-semibold">Quantité</label>
-              <div className="flex items-center rounded-xl border border-line">
+              <div className="flex items-center rounded-full border border-line bg-white">
                 <button type="button" aria-label="Diminuer la quantité" disabled={qty === 1} onClick={() => setQty(clamp(qty - 1, 1, 99))} className="flex h-12 w-12 items-center justify-center disabled:opacity-40">
                   <Icon name="minus" />
                 </button>
@@ -111,10 +111,10 @@ export function Commander() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-teal/20 bg-teal-soft p-6">
-            <h2 className="mb-2 flex items-center gap-2 font-display text-card font-bold">
+          <section className="rounded-3xl bg-teal-soft p-6 md:p-8">
+            <h2 className="mb-2 flex items-center gap-2 text-card font-extrabold text-navy">
               <Icon name="recycle" />
-              Une ampoule à rapporter ?
+              Une ampoule à rapporter ?
             </h2>
             <p className="mb-4 text-muted">{money(REMISE_REPRISE)} de remise par ampoule grillée rapportée. Toute marque acceptée.</p>
             <Field label="Nombre d’ampoules grillées">
@@ -122,8 +122,8 @@ export function Commander() {
             </Field>
           </section>
 
-          <section className="rounded-2xl border border-line bg-white p-6">
-            <h2 className="mb-4 font-display text-card font-bold">2. Vos coordonnées</h2>
+          <section className="rounded-3xl bg-white p-6 md:p-8">
+            <h2 className="mb-4 text-card font-extrabold text-navy">2. Vos coordonnées</h2>
             <div className="grid gap-4 md:grid-cols-2">
               <Field label="Votre nom">
                 <input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required minLength={2} placeholder="Exemple : Amina" />
@@ -136,8 +136,8 @@ export function Commander() {
           </section>
         </div>
 
-        <aside className="rounded-2xl border border-line bg-white p-6 lg:sticky lg:top-6">
-          <h2 className="mb-6 font-display text-card font-bold">Votre récapitulatif</h2>
+        <aside className="rounded-3xl bg-white p-6 md:p-8 lg:sticky lg:top-6">
+          <h2 className="mb-6 text-card font-extrabold text-navy">Votre récapitulatif</h2>
           <div className="grid gap-4">
             <p className="flex justify-between gap-4">
               <span>{qty} × {PUISSANCE} · {base}</span>
@@ -152,7 +152,7 @@ export function Commander() {
               <span>{money(total)}</span>
             </div>
           </div>
-          <div className="my-6 rounded-xl bg-mist p-4 text-sm">
+          <div className="my-6 rounded-2xl bg-paper p-4 text-sm">
             <strong className="block">Paiement à la livraison</strong>
             Aucun paiement en ligne. Le revendeur vous rappelle pour convenir de la livraison.
           </div>
@@ -161,7 +161,7 @@ export function Commander() {
               <Message tone="error">{error}</Message>
             </div>
           )}
-          <Button type="submit" className="w-full">Confirmer ma demande<Icon name="arrow" /></Button>
+          <Button type="submit" className="w-full">Confirmer ma demande<Icon name="arrow" className="h-5 w-5" /></Button>
           <p className="mt-2 text-center text-sm text-muted">Simulation, sans engagement.</p>
         </aside>
       </form>
