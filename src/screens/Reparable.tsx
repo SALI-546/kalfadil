@@ -8,7 +8,7 @@ import { titles, type Go } from '../pages'
 
 const parts = [
   { image: 'boitier.png', title: 'Un boîtier que l’on garde', desc: `Modèle ${PUISSANCE}. Hauteur : 11 cm. Largeur : 6,5 cm, bague incluse. Ouverture supérieure : 2,5 cm.` },
-  { image: 'carte-led.png', title: 'Une carte LED remplaçable', desc: `La carte de ${PUISSANCE} est remplacée. Le boîtier continue sa vie. Moins de pièces à jeter.` },
+  { image: 'carte-led.png', title: 'Une carte LED remplaçable', desc: `La carte de ${PUISSANCE} est remplacée. Le boîtier continue sa vie si elle peut tenir. Moins de pièces à jeter.` },
 ]
 
 const boxes = [
@@ -21,7 +21,7 @@ export function Reparable({ go, openImage }: { go: Go; openImage: (title: string
   return (
     <>
       <SectionHead eyebrow="Garder l’essentiel" title={titles.reparable}>
-        Quand la carte grille, on la remplace et on garde le boîtier.
+        Quand la carte grille, on la remplace et on garde ou on récycle le boîtier.
       </SectionHead>
       <div className="grid gap-6 md:grid-cols-2">
         {parts.map((x) => (
