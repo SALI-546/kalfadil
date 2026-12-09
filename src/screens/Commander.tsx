@@ -51,7 +51,7 @@ export function Commander() {
           <p className="my-4 text-muted">Dans une vraie commande, le revendeur vous rappellerait pour convenir de la livraison.</p>
           <div className="my-6 grid gap-2 rounded-2xl bg-paper p-4">
             <p className="text-sm">Référence : {reference}</p>
-            <p>{qty} × Kalfadil {PUISSANCE} · {base}</p>
+            <p>{qty} × Renaissance {PUISSANCE} · {base}</p>
             <p>Reprises prévues : {returns} · Remise : {money(discount)}</p>
             <p>Téléphone : {phone}</p>
             <p className="border-t border-line pt-2 text-card font-bold">Total : {money(total)}</p>
@@ -73,7 +73,7 @@ export function Commander() {
         <div className="grid gap-6 lg:col-span-2">
           <section className="rounded-3xl bg-white p-6 md:p-8">
             <h2 className="mb-2 text-card font-extrabold text-navy">1. Votre ampoule</h2>
-            <p className="mb-6 text-muted">Ampoule LED Kalfadil de {PUISSANCE} · {money(PRIX_AMPOULE)} l’ampoule.</p>
+            <p className="mb-6 text-muted">Ampoule LED Renaissance de {PUISSANCE} · {money(PRIX_AMPOULE)} l’ampoule.</p>
             <fieldset>
               <legend className="mb-2 font-semibold">Votre culot</legend>
               <div className="grid grid-cols-2 gap-4">
