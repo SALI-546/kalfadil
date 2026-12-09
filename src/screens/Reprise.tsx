@@ -7,8 +7,8 @@ import { titles, type Go } from '../pages'
 
 const steps: { title: string; desc: string; icon: IconName }[] = [
   { title: 'Rapportez votre ampoule', desc: 'Trouvez un point de reprise à Parakou. Apportez votre ampoule grillée.', icon: 'pin' },
-  { title: 'Toutes les marques sont acceptées', desc: 'Kalfadil ou une autre marque. Chacune mérite une seconde vie.', icon: 'bulb' },
-  { title: `Recevez ${money(REMISE_REPRISE)} de remise`, desc: 'La remise s’applique sur une ampoule Kalfadil.', icon: 'recycle' },
+  { title: 'Toutes les marques sont acceptées', desc: 'Renaissance ou une autre marque. Chacune mérite une seconde vie.', icon: 'bulb' },
+  { title: `Recevez ${money(REMISE_REPRISE)} de remise`, desc: 'La remise s’applique sur une ampoule Renaissance.', icon: 'recycle' },
 ]
 
 export function Reprise({ go, collected }: { go: Go; collected: number }) {
