@@ -43,7 +43,7 @@ export function Reparable({ go, openImage }: { go: Go; openImage: (title: string
           Pour votre sécurité, confiez la réparation à un professionnel. Toute intervention se fait courant coupé.
         </Message>
       </div>
-      <h2 className="mb-4 text-card font-extrabold text-navy">Les emballages Kalfadil</h2>
+      <h2 className="mb-4 text-card font-extrabold text-navy">Les emballages Renaissance</h2>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {boxes.map((x) => (
           <button
