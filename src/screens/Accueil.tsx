@@ -8,7 +8,7 @@ import { money, reprisesLabel } from '../lib/format'
 import type { Go, Page } from '../pages'
 
 const facts: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'shield', title: '6 mois', text: 'de garantie, échange immédiat' },
+  { icon: 'shield', title: '9 mois', text: 'de garantie, échange immédiat' },
   { icon: 'tools', title: 'Réparable', text: 'la carte LED se remplace' },
   { icon: 'recycle', title: money(REMISE_REPRISE), text: 'de remise par ampoule rapportée' },
 ]
@@ -137,11 +137,11 @@ export function Accueil({ go, collected }: { go: Go; collected: number }) {
             {CULOTS.map((c) => (
               <article key={c} className="grid grid-cols-5 items-center gap-4 rounded-3xl bg-white p-6 md:p-8">
                 <div className="col-span-2 flex h-48 items-center justify-center rounded-2xl bg-paper p-4">
-                  <Picture cover={c === 'B22'} file={`${c.toLowerCase()}.png`} alt={`Ampoule Kalfadil ${PUISSANCE}, culot ${c}`} className="h-full w-full" />
+                  <Picture cover={c === 'B22'} file={`${c.toLowerCase()}.png`} alt={`Ampoule Renaissance ${PUISSANCE}, culot ${c}`} className="h-full w-full" />
                 </div>
                 <div className="col-span-3">
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">{culotText[c]}</p>
-                  <h3 className="mt-2 text-card font-extrabold text-navy">Kalfadil {PUISSANCE} · {c}</h3>
+                  <h3 className="mt-2 text-card font-extrabold text-navy">Renaissance {PUISSANCE} · {c}</h3>
                   <p className="mt-2 text-muted">Garantie 6 mois · Réparable</p>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                     <strong className="font-display text-card font-extrabold text-navy">{money(PRIX_AMPOULE)}</strong>
