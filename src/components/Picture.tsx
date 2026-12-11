@@ -12,7 +12,7 @@ export function Picture({ file, alt, className = '', cover = false }: { file: st
   }
   return (
     <img
-      src={`${import.meta.env.BASE_URL}images/kalfadil/${file}`}
+      src={`${import.meta.env.BASE_URL}images/renaissance/${file}`}
       alt={alt}
       className={`${cover ? 'object-cover' : 'object-contain'} ${className}`}
       onError={() => setFailed(true)}

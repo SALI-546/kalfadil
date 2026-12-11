@@ -46,8 +46,8 @@ export function Accueil({ go, collected }: { go: Go; collected: number }) {
           <div className="relative lg:col-span-5">
             <div className="glow absolute inset-0 scale-125" />
             <div className="relative flex min-h-product items-end justify-center gap-2">
-              <Picture cover file="b22.png" alt={`Ampoule Kalfadil ${PUISSANCE}, culot B22`} className="h-72 w-1/2 -rotate-6 drop-shadow-2xl" />
-              <Picture file="e27.png" alt={`Ampoule Kalfadil ${PUISSANCE}, culot E27`} className="h-72 w-1/2 rotate-6 drop-shadow-2xl" />
+              <Picture cover file="b22.png" alt={`Ampoule Renaissance ${PUISSANCE}, culot B22`} className="h-72 w-1/2 -rotate-6 drop-shadow-2xl" />
+              <Picture file="e27.png" alt={`Ampoule Renaissance ${PUISSANCE}, culot E27`} className="h-72 w-1/2 rotate-6 drop-shadow-2xl" />
             </div>
             <div className="absolute right-0 top-0 flex h-28 w-28 rotate-6 flex-col items-center justify-center rounded-full bg-light text-center text-ink shadow-soft">
               <strong className="font-display text-card font-extrabold leading-none">{PRIX_AMPOULE}</strong>
@@ -121,6 +121,7 @@ export function Accueil({ go, collected }: { go: Go; collected: number }) {
           <p className="mx-auto mt-6 max-w-xl text-lg text-muted">
             La plupart des ampoules vendues finissent à la poubelle au premier problème. Celle-ci s’ouvre, se répare et revient.
           </p>
+          <Picture cover file="reparation.jpg" alt="Une personne répare une ampoule LED avec un fer à souder" className="mx-auto mt-12 aspect-[5/3] w-full max-w-4xl rounded-3xl shadow-soft" />
           <div className="mt-8 flex justify-center">
             <Button onClick={() => go('reparable')}>Voir comment elle fonctionne<Icon name="arrow" className="h-5 w-5" /></Button>
           </div>
@@ -131,7 +132,7 @@ export function Accueil({ go, collected }: { go: Go; collected: number }) {
         <Container>
           <div className="mb-12">
             <Eyebrow>Un seul modèle</Eyebrow>
-            <h2 className="text-title font-extrabold leading-[1.05] text-navy">Kalfadil {PUISSANCE}, deux culots.</h2>
+            <h2 className="text-title font-extrabold leading-[1.05] text-navy">Renaissance {PUISSANCE}, deux culots.</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {CULOTS.map((c) => (
@@ -163,7 +164,7 @@ export function Accueil({ go, collected }: { go: Go; collected: number }) {
               <Eyebrow className="text-light">Moins de déchets, plus de lumière</Eyebrow>
               <h2 className="text-title font-extrabold leading-[1.05]">Une ampoule grillée ? Ce n’est pas la fin.</h2>
               <p className="mb-8 mt-4 text-white/80">
-                Rapportez-la, même d’une autre marque. Repartez avec {money(REMISE_REPRISE)} de remise sur une ampoule Kalfadil.
+                Rapportez-la, même d’une autre marque. Repartez avec {money(REMISE_REPRISE)} de remise sur une ampoule Renaissance.
               </p>
               <Button variant="light" onClick={() => go('reprise')}>Découvrir la reprise<Icon name="arrow" className="h-5 w-5" /></Button>
             </div>

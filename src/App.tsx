@@ -42,7 +42,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = page === 'accueil' ? 'Kalfadil — Au coeur de la lumière' : `${titles[page]} — Kalfadil`
+    document.title = page === 'accueil' ? 'Renaissance — Au coeur de la lumière' : `${titles[page]} — Renaissance`
   }, [page])
 
   const go = (target: Page) => {

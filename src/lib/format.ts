@@ -22,12 +22,12 @@ export const formatDate = (s: string) =>
   new Date(`${s}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export const serial = (s: string) => s.trim().toUpperCase()
-export const validSerial = (s: string) => /^KF-\d{5,}$/.test(s)
+export const validSerial = (s: string) => /^RNS-\d{5,}$/.test(s)
 
 // Dates calculées à partir du jour courant pour que les exemples restent valables.
 export const initialSales = (): Sale[] => [
-  { id: 'KF-00127', date: dateOffset(-2), end: endDate(dateOffset(-2)) },
-  { id: 'KF-00042', date: dateOffset(-9), end: endDate(dateOffset(-9)) },
+  { id: 'RNS-00127', date: dateOffset(-2), end: endDate(dateOffset(-2)) },
+  { id: 'RNS-00042', date: dateOffset(-12), end: endDate(dateOffset(-12)) },
 ]
 
 export const reprisesLabel = (n: number) =>

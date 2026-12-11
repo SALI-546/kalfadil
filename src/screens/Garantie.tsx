@@ -20,7 +20,7 @@ export function Garantie({ sales, go }: { sales: Sale[]; go: Go }) {
     const id = serial(input)
     setValue(id)
     if (!validSerial(id)) {
-      setError('Saisissez un numéro comme KF-00127.')
+      setError('Saisissez un numéro comme RNS-00127.')
       setSearched(null)
       return
     }
@@ -40,7 +40,7 @@ export function Garantie({ sales, go }: { sales: Sale[]; go: Go }) {
   return (
     <>
       <SectionHead eyebrow="Votre lumière, notre engagement" title={titles.garantie}>
-        Une ampoule Kalfadil est garantie 6 mois. Gardez son numéro de série.
+        Une ampoule Renaissance est garantie 6 mois. Gardez son numéro de série.
       </SectionHead>
       <div className="grid items-start gap-6 lg:grid-cols-3">
         <section className="rounded-3xl bg-white p-6 md:p-8 lg:col-span-2">
@@ -55,7 +55,7 @@ export function Garantie({ sales, go }: { sales: Sale[]; go: Go }) {
               <input
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
-                placeholder="Exemple : KF-00127"
+                placeholder="Exemple : RNS-00127"
                 aria-invalid={!!error}
                 aria-describedby={error ? 'serial-error' : undefined}
               />

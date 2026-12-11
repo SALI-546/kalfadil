@@ -23,6 +23,10 @@ export function Reparable({ go, openImage }: { go: Go; openImage: (title: string
       <SectionHead eyebrow="Garder l’essentiel" title={titles.reparable}>
         Quand la carte grille, on la remplace et on garde ou on récycle le boîtier.
       </SectionHead>
+      <figure className="mb-6 overflow-hidden rounded-3xl bg-white">
+        <Picture cover file="reparation.jpg" alt="Une personne répare une ampoule LED avec un fer à souder" className="aspect-[5/3] w-full md:aspect-[2/1]" />
+        <figcaption className="px-6 py-4 text-muted md:px-8">Une ampoule ouverte et réparée au fer à souder.</figcaption>
+      </figure>
       <div className="grid gap-6 md:grid-cols-2">
         {parts.map((x) => (
           <article key={x.image} className="rounded-3xl bg-white p-6 md:p-8">

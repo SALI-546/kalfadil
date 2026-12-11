@@ -54,7 +54,7 @@ export function Revendeur({ sales, setSales, collected, addCollected, history, a
       return succeed(`${count} reprise${s} enregistrée${s}. Le compteur est à jour.`)
     }
 
-    if (!validSerial(n)) return fail('Le numéro doit suivre le format KF-00127.')
+    if (!validSerial(n)) return fail('Le numéro doit suivre le format RNS-00127.')
     if (!date || date > today()) return fail('La date ne peut pas être dans le futur.')
 
     if (tab === 'Vente') {
@@ -130,11 +130,11 @@ export function Revendeur({ sales, setSales, collected, addCollected, history, a
             ) : (
               <>
                 <Field label={tab === 'Échange' ? 'Ancien numéro de série' : 'Numéro de série'}>
-                  <input required value={id} onChange={(e) => setId(e.target.value)} placeholder="KF-00128" />
+                  <input required value={id} onChange={(e) => setId(e.target.value)} placeholder="RNS-00128" />
                 </Field>
                 {tab === 'Échange' ? (
                   <Field label="Nouveau numéro de série" hint="L’échange conserve la date de fin de garantie initiale.">
-                    <input value={newId} onChange={(e) => setNewId(e.target.value)} required placeholder="KF-00129" />
+                    <input value={newId} onChange={(e) => setNewId(e.target.value)} required placeholder="RNS-00129" />
                   </Field>
                 ) : (
                   <Field label="Modèle vendu">

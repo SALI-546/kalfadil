@@ -13,9 +13,9 @@ export function Header({ page, go }: { page: Page; go: Go }) {
       </div>
       <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
         <div className="mx-auto flex min-h-20 max-w-content items-center justify-between gap-4 px-4 md:px-8">
-          <a href="#accueil" aria-label="Kalfadil, accueil" className="flex min-w-0 items-center gap-2">
+          <a href="#accueil" aria-label="Renaissance, accueil" className="flex min-w-0 items-center gap-2">
             <Picture file="logo.jpeg" alt="" className="h-12 w-12 shrink-0 rounded-full" />
-            <span className="font-display text-card font-extrabold tracking-tight text-navy">Kalfadil</span>
+            <span className="font-display text-card font-extrabold tracking-tight text-navy">Renaissance</span>
           </a>
           <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
             {nav.map((n) => (

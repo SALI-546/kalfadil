@@ -33,7 +33,7 @@ export function Commander() {
       return
     }
     setError('')
-    setReference(`KF-DEMO-${Date.now().toString().slice(-6)}`)
+    setReference(`RNS-DEMO-${Date.now().toString().slice(-6)}`)
     window.scrollTo({ top: 0 })
   }
 

@@ -22,7 +22,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <div className="flex items-center gap-2">
               <Picture file="logo.jpeg" alt="" className="h-12 w-12 rounded-full bg-white" />
-              <span className="font-display text-card font-extrabold">Kalfadil</span>
+              <span className="font-display text-card font-extrabold">Renaissance</span>
             </div>
             <p className="mt-6 font-display text-title font-extrabold leading-tight text-light">Au coeur de la lumière.</p>
             <p className="mt-4 max-w-sm text-white/70">Une ampoule LED de 15 W assemblée à Parakou. Garantie, réparable, reprise quand elle grille.</p>
@@ -55,7 +55,7 @@ export function Footer() {
           </div>
         </div>
         <div className="flex flex-col gap-2 py-6 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 Kalfadil · Parakou, Bénin</p>
+          <p>© 2026 Renaissance · Parakou, Bénin</p>
           <p>Prototype de démonstration · Données fictives · Aucune vente réelle</p>
         </div>
       </div>
