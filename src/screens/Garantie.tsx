@@ -40,7 +40,7 @@ export function Garantie({ sales, go }: { sales: Sale[]; go: Go }) {
   return (
     <>
       <SectionHead eyebrow="Votre lumière, notre engagement" title={titles.garantie}>
-        Une ampoule Renaissance est garantie 6 mois. Gardez son numéro de série.
+        Une ampoule Renaissance est garantie 9 mois. Gardez son numéro de série.
       </SectionHead>
       <div className="grid items-start gap-6 lg:grid-cols-3">
         <section className="rounded-3xl bg-white p-6 md:p-8 lg:col-span-2">
@@ -90,7 +90,7 @@ export function Garantie({ sales, go }: { sales: Sale[]; go: Go }) {
         </section>
         <aside className="rounded-3xl bg-teal-soft p-6 md:p-8">
           <Icon name="shield" className="mb-4 h-8 w-8 text-teal" />
-          <h2 className="text-card font-extrabold text-navy">6 mois, sans détour.</h2>
+          <h2 className="text-card font-extrabold text-navy">9 mois, sans détour.</h2>
           <p className="mt-4 text-muted">
             Votre ampoule ne fonctionne plus pendant sa garantie ? Nous l’échangeons immédiatement en boutique.
           </p>

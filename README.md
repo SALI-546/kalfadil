@@ -1,6 +1,6 @@
 # Renaissance — Au coeur de la lumière
 
-Prototype de démonstration du projet Renaissance : une ampoule LED de 15 W assemblée à Parakou (Bénin), garantie 6 mois, réparable, et reprise quand elle grille.
+Prototype de démonstration du projet Renaissance : une ampoule LED de 15 W assemblée à Parakou (Bénin), garantie 9 mois, réparable, et reprise quand elle grille.
 
 ## Ce que montre ce prototype
 
@@ -8,7 +8,7 @@ Le site présente le service tel qu'il fonctionnera, en sept écrans :
 
 - **Accueil** : le produit, son prix et les trois engagements.
 - **Vérifier ma garantie** : recherche par numéro de série (format `RNS-00127`).
-- **Reprise** : une ampoule grillée de toute marque donne 150 FCFA de remise.
+- **Reprise** : une ampoule grillée de toute marque donne 100 FCFA de remise.
 - **L'ampoule réparable** : le boîtier se garde, la carte LED se remplace.
 - **Points de vente** : boutiques de vente et de reprise à Parakou.
 - **Commander** : choix du culot (B22 ou E27), quantité, reprises, total.
